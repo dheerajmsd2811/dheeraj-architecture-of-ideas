@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  --bg-black: #080B12;
+  --bg-navy: #0B1220;
+  --bg-graphite: #151C29;
+  --border-slate: #263244;
+  --accent-blue: #4285FF;
+  --accent-cyan: #54D9E8;
+  --text-primary: #F5F7FA;
+  --text-muted: #8995A7;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural blueprint grid backdrop */
+.blueprint-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(38, 50, 68, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 50, 68, 0.22) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.blueprint-subgrid {
+  background-image:
+    linear-gradient(to right, rgba(38, 50, 68, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 50, 68, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural hairline surface */
+.arch-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 28, 41, 0.72) 0%,
+    rgba(11, 18, 32, 0.82) 100%
+  );
+  border: 1px solid rgba(137, 149, 167, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.arch-surface-quiet {
+  background: rgba(11, 18, 32, 0.62);
+  border: 1px solid rgba(38, 50, 68, 0.85);
+}
+
+.arch-hairline {
+  border-color: rgba(137, 149, 167, 0.18);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Signal pulse animation */
+@keyframes signalPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.28;
+  }
+}
+
+.animate-signal-pulse {
+  animation: signalPulse 3.2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for subtle dark integration */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080B12;
+}
+::-webkit-scrollbar-thumb {
+  background: #263244;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4285FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-signal-pulse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
